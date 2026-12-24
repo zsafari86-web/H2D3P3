@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قضیهٔ چهارضلعی محاطی - هندسه ۲ (درس ۳)</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f8f7;--ink:#12303a;--teal:#0b7f80;--blue:#2563eb;--pink:#d1346f;
+  --am:#c98500;--card:#fff;--line:#cfe3e0;--ok:#1b8f5a;--mut:#6a858c;--pur:#8e63f2;
+  --hdr-h:65px;
+  box-sizing:border-box;
+}
+:root[data-theme="dark"]{
+  --bg:#0e1b1f;--ink:#e3f1ef;--teal:#37c4be;--blue:#60a5fa;--pink:#ff7aa8;
+  --am:#ffc247;--card:#16282d;--line:#27424a;--ok:#4fd592;--mut:#97b3b8;--pur:#c084fc;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);
+  line-height:2.2;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+header{
+  background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;
+  padding:10px 14px;display:flex;align-items:center;justify-content:space-between;
+  gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+header b{font-size:0.98rem;font-weight:800}
+.author{font-size:.8rem;font-weight:600;background:rgba(255,255,255,.2);padding:2px 8px;border-radius:8px}
+.hdr-tools{display:flex;align-items:center;gap:6px;}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots button{
+  width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:transparent;
+  color:#fff;font:inherit;font-size:.78rem;cursor:pointer;line-height:1;transition:.2s;
+}
+.dots button.on{background:#fff;color:var(--teal);font-weight:800;transform:scale(1.1)}
+
+.spd-btn, .tool-btn{
+  border:0;background:rgba(255,255,255,.24);color:#fff;border-radius:8px;
+  padding:4px 10px;font:inherit;cursor:pointer;font-size:.8rem;font-weight:700;
+  display:inline-flex;align-items:center;gap:4px;transition:.2s;
+}
+.spd-btn:active, .tool-btn:active{background:rgba(255,255,255,.4)}
+
+main{max-width:780px;margin:0 auto;padding:0 14px 160px}
+#fig{
+  position:sticky;top:var(--hdr-h, 65px);z-index:20;padding:6px 0 10px;background:var(--bg);
+}
+#fig:empty{display:none}
+
+h2{margin:14px 0 8px;font-size:1.24rem;color:var(--teal);font-weight:800}
+
+.typing::after{
+  content:" ▍";
+  color:var(--pink);
+  font-weight:300;
+  animation:bl 0.8s steps(2) infinite;
+}
+@keyframes bl{50%{opacity:0}}
+
+.p,.ex{margin:10px 0;font-size:1rem}
+.obj{
+  border:2px solid var(--blue);border-right:6px solid var(--blue);border-radius:12px;
+  background:var(--card);padding:12px 16px;margin:12px 0;font-weight:600;color:var(--blue);
+  line-height:2.2;box-shadow:0 4px 12px rgba(37,99,235,.06);font-size:0.98rem;
+}
+.d{
+  border:2px solid var(--teal);border-radius:12px;background:var(--card);
+  padding:12px 16px;margin:14px 0;font-weight:600;line-height:2.2;
+}
+.ex{
+  border-right:4px solid var(--pink);padding:10px 16px;background:var(--card);
+  border-radius:8px;line-height:2.2;margin:12px 0;
+}
+.st{font-weight:800;color:var(--pink);margin:16px 0 6px;font-size:1.05rem}
+
+.f,.f2{
+  direction:ltr!important;text-align:center;font-weight:700;color:var(--pink);
+  margin:12px auto;padding:12px 14px;display:block;
+  line-height:2.3;background:rgba(209,52,111,.05);border-radius:10px;
+  border:1px dashed rgba(209,52,111,.28);unicode-bidi:isolate;
+}
+.f{font-size:1.22rem;min-height:2.4em}
+.f2{font-size:1.12rem}
+
+.math-tag{
+  direction:ltr!important;font-family:inherit;font-weight:700;white-space:nowrap;
+  display:inline-block;color:var(--pink);
+  background:rgba(209,52,111,.06);padding:3px 10px;border-radius:6px;border:1px dashed rgba(209,52,111,.25);font-size:1rem;
+}
+.rad{display:inline-flex;align-items:baseline;direction:ltr;unicode-bidi:isolate;white-space:nowrap;margin:0 2px}
+.r-sym{font-size:1.2em;line-height:1;margin-right:1px;font-family:system-ui,-apple-system,sans-serif;user-select:none}
+.r-body{border-top:2px solid currentColor;padding:0 3px;line-height:1.2;display:inline-block;white-space:nowrap;font-size:.95em}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .3em;line-height:1.1}
+.fr .n{border-bottom:1.8px solid currentColor;padding:0 .35em;font-size:0.92em;text-align:center}
+.fr .dn{padding:0 .35em;font-size:0.92em;text-align:center}
+
+.badge-item{
+  display:inline-block;
+  background:rgba(11,127,128,0.14);
+  color:var(--teal);
+  padding:1px 10px;
+  border-radius:8px;
+  font-weight:800;
+  margin:0 3px;
+  border:1.5px solid rgba(11,127,128,0.35);
+  line-height:1.8;
+}
+
+.vsub{
+  display:inline-block;
+  direction:ltr!important;
+  unicode-bidi:isolate;
+  white-space:nowrap!important;
+}
+.vsub sub{
+  font-size:0.7em;
+  line-height:0;
+  position:relative;
+  bottom:-0.24em;
+  margin-left:-2px;
+  margin-right:1px;
+  font-weight:800;
+}
+
+.demo,.quiz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;margin:10px 0}
+#fig .demo{margin:0;box-shadow:0 8px 16px -6px rgba(0,0,0,.15);border:1.5px solid var(--line)}
+svg{user-select:none;-webkit-user-select:none;width:100%;height:auto;display:block;direction:ltr;touch-action:none;max-height:33vh}
+
+button.go{
+  display:block;
+  text-align:center;
+  line-height:1.8;
+  white-space:normal;
+  max-width:92%;
+  margin:18px auto;
+  padding:12px 20px;
+  font:inherit;
+  font-weight:700;
+  font-size:0.98rem;
+  color:#fff;
+  background:linear-gradient(135deg,var(--pink),#e11d48);
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  box-shadow:0 4px 18px rgba(209,52,111,.38);
+  animation:btnPulse 2.2s infinite ease-in-out;
+  transition:transform .15s ease;
+}
+button.go:active{transform:scale(0.96)}
+@keyframes btnPulse{
+  0%,100%{box-shadow:0 4px 16px rgba(209,52,111,.35);transform:scale(1)}
+  50%{box-shadow:0 6px 22px rgba(209,52,111,.55);transform:scale(1.025)}
+}
+
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.opt{
+  min-width:90px;font-weight:600;padding:6px 16px;border-radius:10px;
+  border:2px solid var(--teal);background:transparent;color:var(--ink);cursor:pointer;
+}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--pink);color:var(--pink)}
+.fb{min-height:1.8em;color:var(--mut);font-weight:600;margin-top:4px}
+
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.tbl-hint{font-size:.78rem;color:var(--mut);text-align:center;padding:6px;background:rgba(11,127,128,.05);border-bottom:1px solid var(--line)}
+.tbl{width:100%;min-width:520px;border-collapse:collapse}
+.tbl th,.tbl td{border:1px solid var(--line);padding:10px 12px;text-align:center;font-size:.9rem;vertical-align:middle}
+.tbl th{background:rgba(11,127,128,.14);color:var(--teal);font-weight:800;white-space:nowrap}
+.badge{display:inline-block;padding:2px 8px;border-radius:6px;font-weight:700;font-size:.85rem}
+
+.modal-overlay{
+  position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(3px);z-index:900;display:none;align-items:center;justify-content:center;padding:16px;
+}
+.modal-overlay.open{display:flex;}
+.modal-card{
+  background:var(--card);border-radius:18px;max-width:520px;width:100%;padding:20px 24px;
+  box-shadow:0 12px 36px rgba(0,0,0,0.3);position:relative;border:2px solid var(--teal);animation:popIn 0.3s ease;
+}
+@keyframes popIn{from{transform:scale(0.85);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-card h3{margin-top:0;color:var(--teal);display:flex;align-items:center;gap:8px;}
+.close-btn{position:absolute;top:14px;left:14px;background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--mut);}
+
+polygon { fill: none; }
+.tf{fill:none;stroke:none}
+.tf.h1{fill:var(--blue);fill-opacity:.22;stroke:none}
+.tf.h2{fill:var(--pink);fill-opacity:.22;stroke:none}
+.tf.h3{fill:var(--teal);fill-opacity:.26;stroke:none}
+
+circle.cir-blue{fill:none;stroke:var(--blue);stroke-width:2.4}
+circle.cir-teal{fill:none;stroke:var(--teal);stroke-width:2.4}
+circle.cir-pink{fill:none;stroke:var(--pink);stroke-width:2.4}
+.ln-blue{stroke:var(--blue);stroke-width:2}
+.ln{stroke:var(--ink);stroke-width:2.5;fill:none}
+.ln-help{stroke:var(--pink);stroke-width:2;stroke-dasharray:5 4}
+.ln-ext{stroke:var(--mut);stroke-width:1.8;stroke-dasharray:5 4}
+.ln-bisect{stroke:var(--am);stroke-width:2.2;stroke-dasharray:6 4}
+.pt{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.pt-blue{fill:var(--blue);stroke:#fff;stroke-width:2}
+.pt-pur{fill:var(--pur);stroke:#fff;stroke-width:2}
+.pt-tan{fill:var(--am);stroke:var(--ink);stroke-width:1.8}
+.sq{fill:none;stroke:var(--pink);stroke-width:1.8}
+text.lb{font:700 14px Vazirmatn,sans-serif;fill:var(--ink)}
+
+.nw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.2s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.nf{animation:fi 0.7s}
+@keyframes fi{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.typing::after,.nw,.nf{animation:none}}
+
+.hs1{stroke:var(--blue)!important;stroke-width:4!important}.hs2{stroke:var(--pink)!important;stroke-width:4!important}.hs3{stroke:var(--am)!important;stroke-width:4.5!important}.hs4{stroke:var(--pur)!important;stroke-width:4!important}
+.sc{fill:none;stroke:var(--mut);stroke-width:1.5}
+.sc.hs1{fill:var(--blue);fill-opacity:.4;stroke-width:2!important}.sc.hs2{fill:var(--pink);fill-opacity:.4;stroke-width:2!important}.sc.hs3{fill:var(--am);fill-opacity:.5;stroke-width:2!important}.sc.hs4{fill:var(--pur);fill-opacity:.45;stroke-width:2!important}
+.arcm{fill:none;stroke:var(--mut);stroke-width:2.5}
+.fl{fill:var(--mut);fill-opacity:.12;stroke:none}.fl.hs1,.fl.hs2,.fl.hs3,.fl.hs4{stroke:none!important}
+.fl.hs1{fill:var(--blue);fill-opacity:.25}.fl.hs2{fill:var(--pink);fill-opacity:.25}.fl.hs3{fill:var(--am);fill-opacity:.3}
+.cir-p{fill:none;stroke:var(--pink);stroke-width:2.4}
+.hd-title{display:flex;gap:8px;align-items:center}
+.sec-slot{width:48px;height:48px;border:2px dashed rgba(255,255,255,.75);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.55rem;text-align:center;cursor:pointer;color:#fff;overflow:hidden;line-height:1.25;flex:none}
+.sec-slot img{width:100%;height:100%;object-fit:contain}.sec-slot.has{border-style:solid;background:#fff}
+.author{white-space:nowrap;display:inline-block}
+td.cell{cursor:pointer;font-size:1.25rem;min-width:44px;user-select:none}
+td.cell.okc{background:rgba(27,143,90,.25)}td.cell.noc{background:rgba(209,52,111,.25)}
+.m{white-space:nowrap}
+.f .m,.f2 .m{white-space:normal}
+header{position:static!important;box-shadow:none!important}
+#fig{top:0!important}
+#ctlbar{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:6px;background:rgba(18,48,58,.9);padding:6px 8px;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#ctlbar button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.arcs{display:inline-block;position:relative;padding-top:.34em;line-height:1.25}
+.arcs i{position:absolute;top:0;left:-.05em;right:-.05em;height:.36em;border-top:1.8px solid currentColor;border-radius:50% 50% 0 0/100% 100% 0 0}
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas" style="position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:9999;"></canvas>
+
+<!-- پنجره فرمول‌نامه -->
+<div id="cheatModal" class="modal-overlay">
+  <div class="modal-card">
+    <button class="close-btn" onclick="$('#cheatModal').classList.remove('open')">✕</button>
+    <h3>📋 فرمول‌نامهٔ چهارضلعی‌های محاطی و محیطی</h3>
+    <p><b>۱. زاویهٔ محاطی:</b> <span class="math-tag">زاویه = نصف کمان روبه‌رو</span></p>
+    <p><b>۲. چهارضلعی محاطی:</b> <span class="math-tag">∠A + ∠C = 180° و ∠B + ∠D = 180°</span> (اگر و فقط اگر)</p>
+    <p><b>۳. مماس‌های برابر:</b> از یک نقطهٔ بیرون دایره، دو مماس هم‌اندازه‌اند.</p>
+    <p><b>۴. چهارضلعی محیطی:</b> <span class="math-tag">AB + CD = BC + AD</span> (اگر و فقط اگر)</p>
+    <p><b>۵. چندضلعی منتظم:</b> هم محاطی است و هم محیطی؛ مرکز هر دو دایره یکی است.</p>
+  </div>
+</div>
+
+<header id="header">
+  <div class="hd-title">
+    <div class="sec-slot" id="secSlot" title="محل درج تصویر دبیرخانه (برای انتخاب تصویر کلیک کنید)"><img id="secImg" alt="تصویر دبیرخانه" hidden><span id="secTxt">محل تصویر دبیرخانه</span></div>
+    <div><b>قضیهٔ چهارضلعی محاطی (هندسه ۲ — درس ۳، صفحه‌های ۲۷ تا ۲۹)</b><br><span class="author">طراح: زینب صفری</span></div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="hdr-tools">
+    <button class="tool-btn" onclick="$('#cheatModal').classList.add('open')">📋 فرمول‌نامه</button>
+    <button class="tool-btn" id="themeBtn" title="تغییر تم">🌓</button>
+  </div>
+  <input type="file" id="secFile" accept="image/*" hidden>
+</header>
+
+<main>
+  <div id="fig"></div>
+  <div id="txt"></div>
+</main>
+<div id="ctlbar"><button id="pauseBtn">⏸ مکث</button><button id="skipBtn">⏭ رد کردن</button><button id="spdBtn">⚡ سرعت بیشتر (۱x)</button></div>
+
+<script>
+const NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s);
+let paused=false,skipNow=false;
+const sleep=async ms=>{const t0=Date.now();for(;;){if(skipNow)return;if(!paused&&Date.now()-t0>=ms)return;await new Promise(r=>setTimeout(r,40))}};
+const el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
+let run=0,F=null;
+
+const speedProfiles=[{label:'⚡ سرعت بیشتر (۱x)',factor:1},{label:'⚡ سرعت بیشتر (۱.۵x)',factor:.6},{label:'⚡ سرعت بیشتر (۲x)',factor:.3},{label:'⚡ سرعت بیشتر (۳x)',factor:.15}];
+let spdIdx=0;
+$('#spdBtn').onclick=()=>{spdIdx=(spdIdx+1)%speedProfiles.length;$('#spdBtn').textContent=speedProfiles[spdIdx].label};
+$('#pauseBtn').onclick=()=>{paused=!paused;$('#pauseBtn').textContent=paused?'▶ ادامه':'⏸ مکث'};
+$('#skipBtn').onclick=()=>{paused=false;$('#pauseBtn').textContent='⏸ مکث';skipNow=true};
+
+/* جای تصویر دبیرخانه: مسیر فایل یا data:URI را در متغیر زیر بگذارید، یا روی کادر بالای صفحه کلیک و تصویر را انتخاب کنید */
+const SECRETARIAT_IMG='';
+function setSec(src){const i=$('#secImg');i.src=src;i.hidden=false;$('#secTxt').hidden=true;$('#secSlot').classList.add('has');syncHeaderHeight()}
+if(SECRETARIAT_IMG)setSec(SECRETARIAT_IMG);
+$('#secSlot').onclick=()=>$('#secFile').click();
+$('#secFile').onchange=e=>{const f=e.target.files[0];if(f)setSec(URL.createObjectURL(f))};
+
+$('#themeBtn').onclick = () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+};
+
+function syncHeaderHeight(){
+  const h=$('#header').offsetHeight;
+  document.documentElement.style.setProperty('--hdr-h', h + 'px');
+}
+window.addEventListener('resize', syncHeaderHeight);
+window.addEventListener('load', syncHeaderHeight);
+syncHeaderHeight();
+
+/* کانواس بارش گل و جشن */
+const canvas = $('#confettiCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function launchShower(type = 'flower'){
+  const emojis = type === 'flower' ? ['🌸','🌺','🌼','🌷'] : ['🎉','⭐','✨','👏','🥳'];
+  for(let i=0; i<30; i++){
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: -20,
+      char: emojis[Math.floor(Math.random() * emojis.length)],
+      size: Math.random() * 16 + 18,
+      vx: (Math.random() - 0.5) * 3,
+      vy: Math.random() * 3 + 2.5,
+      rot: Math.random() * 360,
+      vRot: (Math.random() - 0.5) * 4,
+      alpha: 1
+    });
+  }
+}
+
+function updateConfetti(){
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for(let i = particles.length - 1; i >= 0; i--){
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.rot += p.vRot;
+    p.alpha -= 0.009;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot * Math.PI / 180);
+    ctx.globalAlpha = Math.max(0, p.alpha);
+    ctx.font = p.size + 'px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(p.char, 0, 0);
+    ctx.restore();
+    if(p.alpha <= 0 || p.y > canvas.height + 30) particles.splice(i, 1);
+  }
+  requestAnimationFrame(updateConfetti);
+}
+updateConfetti();
+
+function playChime(){
+  try{
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const freqs = [523.25, 659.25, 783.99, 1046.50];
+    freqs.forEach((f, i) => {
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = f;
+      g.gain.setValueAtTime(0.12, ac.currentTime + i * 0.09);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + i * 0.09 + 0.35);
+      osc.connect(g);
+      g.connect(ac.destination);
+      osc.start(ac.currentTime + i * 0.09);
+      osc.stop(ac.currentTime + i * 0.09 + 0.4);
+    });
+  }catch(e){}
+}
+
+let lastScroll=0;
+function ensureVisible(e,isBtn=false,force=false){
+  const now=Date.now();if(!force&&now-lastScroll<180)return;lastScroll=now;if(!e)return;
+  const r=e.getBoundingClientRect(),fg=$('#fig'),top=(fg&&fg.offsetHeight?fg.getBoundingClientRect().bottom:0)+8;
+  const avail=window.innerHeight-(isBtn?150:105);
+  let d=0;if(r.bottom>avail)d=r.bottom-avail;
+  if(r.top-d<top)d=Math.max(0,r.top-top);
+  if(d>0)window.scrollBy({top:d,behavior:'smooth'});
+}
+
+const MC='A-Za-z0-9√π°′₁₂₃²⟹⟺×÷=−+()·⅙½…≈∠≠⌢\u0001\u0002',MRE=new RegExp('['+MC+'](?:['+MC+' ,]|\\.(?=\\d))*','g');
+function segs(t){const o=[],cnt=(x,ch)=>x.split(ch).length-1;let last=0,m;MRE.lastIndex=0;
+ while((m=MRE.exec(t))){let a=m.index,c=m[0].replace(/[ ,]+$/,'');
+  for(;;){const op=cnt(c,'('),cl=cnt(c,')');
+   if(c[0]==='('&&op>cl||c[0]===')'){c=c.slice(1);a++}
+   else if(c[c.length-1]===')'&&cl>op||c[c.length-1]==='('){c=c.slice(0,-1)}
+   else if(c[0]===' '){c=c.slice(1);a++}
+   else break}
+  if(!c){MRE.lastIndex=m.index+1;continue}
+  o.push([t.slice(last,a),0],[c,1]);last=a+c.length;MRE.lastIndex=last}
+ o.push([t.slice(last),0]);return o.filter(x=>x[0])}
+const bidi=h=>h.split(/(<[^>]+>|&[a-z#0-9]+;)/).map(p=>(p[0]==='<'||p[0]==='&')?p:segs(p).map(([x,m])=>m?'<bdi dir="ltr" class="m">'+x+'</bdi>':x).join('')).join('');
+function renderMath(str){
+ if(!str) return '';
+ let s = str;
+ s = s.replace(/⌢\{([A-Za-z′]+)\}/g,'\u0001$1\u0002');
+ s = s.replace(/\\\\/g, '<br style="margin:6px 0;">');
+ s = s.replace(/\\implies/g, ' ⟹ ');
+ s = s.replace(/\\qquad/g, '&emsp;&emsp;');
+ s = s.replace(/\\quad/g, '&emsp;');
+ s = s.replace(/\\?frac\{([^}]+)\}\{([^}]+)\}/g, '<span class="fr"><span class="n">$1</span><span class="dn">$2</span></span>');
+ s = s.replace(/√\(([^)]+)\)/g, '<span class="rad"><span class="r-sym">√</span><span class="r-body">$1</span></span>');
+ s = s.replace(/\\sqrt\{([^}]+)\}/g, '<span class="rad"><span class="r-sym">√</span><span class="r-body">$1</span></span>');
+ s = s.replace(/√([0-9a-zA-Z\u200E′]+)/g, '<span class="rad"><span class="r-sym">√</span><span class="r-body">$1</span></span>');
+ s = s.replace(/O_([abc])/g, '<span class="vsub">O<sub>$1</sub></span>');
+ s = s.replace(/r_([abc])/g, '<span class="vsub">r<sub>$1</sub></span>');
+ s = s.replace(/\[([^\]]+)\]/g, '<span class="badge-item">$1</span>');
+ return bidi(s).replace(/\u0001(.*?)\u0002/g,'<span class="arcs"><i></i>$1</span>');
+}
+
+async function typeWords(e, txt, tok){
+  e.classList.add('typing');
+  const words = txt.split(' ');
+  let accumulated = '';
+  for(let i=0; i<words.length; i++){
+    if(tok !== run) return;
+    if(skipNow){skipNow=false;e.innerHTML=renderMath(txt);break}
+    const w = words[i];
+    accumulated += (i === 0 ? '' : ' ') + w;
+    e.innerHTML = renderMath(accumulated);
+    ensureVisible(e);
+    
+    const factor = speedProfiles[spdIdx].factor;
+    let delay = 260 * factor;
+    if(/[.؛!\n]$/.test(w)) delay += 600 * factor;
+    else if(/[,،:]$/.test(w)) delay += 280 * factor;
+    await sleep(delay);
+  }
+  e.classList.remove('typing');
+  ensureVisible(e, false, true);
+}
+
+async function typeFormula(e, str, tok){
+  e.classList.add('typing');
+  e.innerHTML = renderMath(str);
+  ensureVisible(e, false, true);
+  const factor = speedProfiles[spdIdx].factor;
+  await sleep(600 * factor);skipNow=false;
+  e.classList.remove('typing');
+}
+
+const TBL=`
+<div class="tbl-hint">↔️ روی هر خانه بزنید: خالی ← ✓ (بله) ← ✗ (خیر)</div>
+<table class="tbl"><tr><th></th><th>مربع</th><th>مستطیل</th><th>لوزی</th><th>متوازی‌الاضلاع</th><th>ذوزنقه</th><th>ذوزنقهٔ متساوی‌الساقین</th><th>کایت</th></tr>
+<tr><th>محاطی</th><td>✓</td><td class="cell" data-a="✓" onclick="tg(this)"></td><td class="cell" data-a="✗" onclick="tg(this)"></td><td class="cell" data-a="✗" onclick="tg(this)"></td><td class="cell" data-a="✗" onclick="tg(this)"></td><td class="cell" data-a="✓" onclick="tg(this)"></td><td class="cell" data-a="✗" onclick="tg(this)"></td></tr>
+<tr><th>محیطی</th><td>✓</td><td class="cell" data-a="✗" onclick="tg(this)"></td><td class="cell" data-a="✓" onclick="tg(this)"></td><td class="cell" data-a="✗" onclick="tg(this)"></td><td class="cell" data-a="✗" onclick="tg(this)"></td><td class="cell" data-a="✗" onclick="tg(this)"></td><td class="cell" data-a="✓" onclick="tg(this)"></td></tr></table>
+<div style="padding:8px 12px"><button class="go" onclick="chkTbl(this)">✔ بررسی جدول</button> <span class="tfb" style="font-weight:700"></span>
+<div class="tbl-hint" style="margin-top:6px">منظور حالت کلی هر شکل است؛ مثلاً کایتی که دو زاویهٔ قائم دارد محاطی هم می‌شود.</div></div>`;
+function tg(td){const o=['','✓','✗'];td.textContent=o[(o.indexOf(td.textContent.trim())+1)%3];td.classList.remove('okc','noc')}
+function chkTbl(b){const w=b.closest('.tbl-wrap'),cs=[...w.querySelectorAll('td.cell')];let ok=true;
+ cs.forEach(c=>{const g=c.textContent.trim()===c.dataset.a;c.classList.toggle('okc',g);c.classList.toggle('noc',!g);if(!g)ok=false});
+ const f=w.querySelector('.tfb');
+ if(ok){f.style.color='var(--ok)';f.textContent='🎉 همهٔ خانه‌ها درست است!';launchShower('celebrate');playChime()}
+ else{f.style.color='var(--pink)';f.textContent='خانه‌های قرمز را دوباره فکر کنید. (محاطی: زاویه‌های مقابل مکمل؛ محیطی: مجموع ضلع‌های مقابل برابر)'}}
+
+const S=[
+{k:'fig_cyc',h:'۱. قضیهٔ چهارضلعی محاطی: شرط لازم (صفحهٔ ۲۷)',items:[
+['obj','🎯 هدف این بخش: ثابت می‌کنیم اگر چهار رأس یک چهارضلعی روی یک دایره باشند، زاویه‌های روبه‌روی هم مکمل‌اند، یعنی مجموعشان ۱۸۰° است.'],
+['d','قضیه: یک چهارضلعی محاطی است، اگر و فقط اگر دو زاویهٔ مقابل آن مکمل باشند.'],
+['p','عبارت «اگر و فقط اگر» یعنی دو سمت را باید ثابت کنیم: (۱) محاطی ⟹ زاویه‌های مقابل مکمل؛ (۲) زاویه‌های مقابل مکمل ⟹ محاطی. اول سمت (۱) را ثابت می‌کنیم.'],
+['st','گام ۱: رسم چهارضلعی محاطی'],
+['p','چهارضلعی ABCD را در نظر بگیرید که هر چهار رأسش روی یک دایره است:','circ quad pA pB pC pD',{}],
+['btn','👇 گام دوم: زاویه‌های A و C'],
+['st','گام ۲: زاویهٔ A و زاویهٔ C چه کمان‌هایی را می‌بینند؟'],
+['p','زاویهٔ A محاطی است و روبه‌روی ⌢{DCB} قرار دارد:','angA arcDCB',{angA:3,arcDCB:3}],
+['p','زاویهٔ C هم محاطی است و روبه‌روی ⌢{DAB} قرار دارد:','angC arcDAB',{angA:3,arcDCB:3,angC:4,arcDAB:4}],
+['f','∠A = \\frac{⌢{DCB}}{2}\\\\∠C = \\frac{⌢{DAB}}{2}'],
+['btn','👇 گام سوم: جمع کردن'],
+['st','گام ۳: جمع دو زاویه'],
+['p','این دو کمان با هم کل دایره را می‌سازند، پس ⌢{DCB} + ⌢{DAB} = 360°:','',{arcDCB:3,arcDAB:4,angA:3,angC:4}],
+['f','∠A + ∠C = \\frac{⌢{DCB} + ⌢{DAB}}{2}\\\\= \\frac{360°}{2} = 180°'],
+['p','پس ∠A و ∠C مکمل‌اند. دقیقاً به همین ترتیب ∠B و ∠D هم مکمل‌اند (روبه‌روی ⌢{ADC} و ⌢{ABC}):','angB angD arcADC arcABC',{angB:1,arcADC:1,angD:2,arcABC:2}],
+['ex','مثال: در چهارضلعی محاطی ABCD اگر ∠A = 70° باشد، ∠C = 180° − 70° = 110° است. اگر ∠B = 95° باشد، ∠D = 85° است.'],
+['btn','🎯 حالا نوبت منه'],
+['quiz',{q:'چهارضلعی ABCD محاطی است و ∠B = 112°. اندازهٔ ∠D چقدر است؟',o:['68°','112°','248°'],a:0,h:'در چهارضلعی محاطی زاویه‌های مقابل مکمل‌اند.',e:'∠D = 180° − 112° = 68°.'}],
+['quiz',{q:'در یک چهارضلعی محاطی ⌢{DCB} = 220° است. زاویهٔ C (روبه‌روی ⌢{DAB}) چند درجه است؟',o:['70°','110°','140°'],a:0,h:'اول ⌢{DAB} را از 360° منهای 220° به دست بیاور، بعد نصفش کن.',e:'⌢{DAB} = 140° و ∠C = 140° ÷ 2 = 70°.'}]]},
+
+{k:'fig_conv',h:'۲. عکس قضیه: اثبات با برهان خلف (صفحهٔ ۲۷)',items:[
+['obj','🎯 هدف این بخش: ثابت می‌کنیم اگر در چهارضلعی ABCD زاویه‌های A و C مکمل باشند، آن چهارضلعی حتماً محاطی است.'],
+['p','این عکس قضیه را با «برهان خلف» ثابت می‌کنیم: فرض می‌کنیم حکم برقرار نباشد و نشان می‌دهیم به تناقض می‌رسیم.'],
+['st','گام ۱: چهارضلعی و دایره‌ای که از سه رأس آن می‌گذرد'],
+['p','یک چهارضلعی ABCD داریم که ∠A + ∠C = 180° است. می‌خواهیم ثابت کنیم رأس A هم روی دایره‌ای است که از سه رأس دیگر می‌گذرد:','quadA pA pB pC pD',{}],
+['p','از سه رأس B و C و D که روی یک خط نیستند، همواره یک دایره می‌گذرد (مرکزش محل برخورد عمودمنصف‌های BC و CD است):','circ',{}],
+['btn','👇 گام دوم: فرض خلف'],
+['st','گام ۲: فرض خلف'],
+['p','فرض خلف: این دایره از A نمی‌گذرد. پس خط AD دایره را در نقطهٔ دیگری مانند A′ قطع می‌کند. (در شکل A بیرون دایره است و A′ بین A و D قرار دارد؛ اگر A درون دایره باشد، اثبات مشابه است.)','pA2 lDA2',{lDA2:2}],
+['p','اکنون A′BCD چهارضلعی محاطی است و طبق بخش قبل ∠A′ + ∠C = 180° است (منظور از ∠A′ همان ∠BA′D است). از طرفی ∠A + ∠C = 180° بود. پس:','quadA2 lBA2',{quadA2:1}],
+['f','∠A′ + ∠C = 180°\\\\∠A + ∠C = 180°\\\\⟹   ∠A = ∠A′'],
+['btn','👇 گام سوم: تناقض'],
+['st','گام ۳: رسیدن به تناقض'],
+['p','اما ∠BA′D زاویهٔ خارجی مثلث ABA′ است، پس از زاویهٔ داخلی غیرمجاورش، یعنی ∠A، بزرگ‌تر است. بنابراین ∠A′ از ∠A بزرگ‌تر است و این دو زاویه نمی‌توانند مساوی باشند:','angA angA2',{angA:3,angA2:4}],
+['p','این تناقض نشان می‌دهد فرض خلف غلط بود. پس A′ همان A است و چهارضلعی ABCD محاطی است. ∎'],
+['ex','مثال: در چهارضلعی ABCD داریم ∠A = 65° و ∠C = 115°. چون 65° + 115° = 180° است، ABCD محاطی است.'],
+['btn','🎯 حالا نوبت منه'],
+['quiz',{q:'در چهارضلعی ABCD داریم ∠A = 100° و ∠B = 80° و ∠C = 80° و ∠D = 100°. آیا ABCD محاطی است؟',o:['خیر، چون زاویه‌های مجاور برابر نیستند','بله، چون ∠A + ∠C = 180°','خیر، چون هر چهار زاویه برابر نیستند'],a:1,h:'مجموع هر دو زاویهٔ مقابل را حساب کن.',e:'∠A + ∠C = 180° و ∠B + ∠D = 180° است، پس محاطی است.'}],
+['quiz',{q:'کدام چهارضلعی در حالت کلی محاطی نیست؟',o:['مستطیل','متوازی‌الاضلاعی که مستطیل نیست','ذوزنقهٔ متساوی‌الساقین'],a:1,h:'در متوازی‌الاضلاع زاویه‌های مقابل مساوی‌اند؛ چه وقت مکمل هم می‌شوند؟',e:'زاویه‌های مقابل متوازی‌الاضلاع مساوی‌اند و فقط وقتی مکمل‌اند که هر دو 90° باشند، یعنی مستطیل.'}]]},
+
+{k:'fig_tan',h:'۳. چهارضلعی محیطی (صفحهٔ ۲۸)',items:[
+['obj','🎯 هدف این بخش: ثابت می‌کنیم چهارضلعی محیطی، یعنی چهارضلعی‌ای که دایره‌ای درونش بر هر چهار ضلع مماس است، در یک شرط ساده صدق می‌کند: AB + CD = BC + AD.'],
+['d','قضیه: یک چهارضلعی محیطی است، اگر و فقط اگر مجموع اندازه‌های دو ضلع مقابل، برابر مجموع اندازه‌های دو ضلع دیگر باشد.'],
+['p','اساس اثبات این است که اگر از نقطه‌ای بیرون دایره دو مماس بر دایره رسم کنیم، دو پاره‌خط مماس هم‌اندازه‌اند.'],
+['st','گام ۱: چهارضلعی محیطی و نقطه‌های تماس'],
+['p','دایره‌ای بر چهار ضلع چهارضلعی ABCD مماس است. نقطه‌های تماس را M و N و P و Q می‌نامیم:','circ quad pA pB pC pD pM pN pP pQ',{}],
+['btn','👇 گام دوم: مماس‌های برابر'],
+['st','گام ۲: مماس‌های برابر از هر رأس'],
+['p','از هر رأس دو مماس بر دایره رسم شده‌اند، پس AM = AQ و BM = BN و CN = CP و DP = DQ:','sAM sAQ sBM sBN sCN sCP sDP sDQ',{sAM:1,sAQ:1,sBM:2,sBN:2,sCN:3,sCP:3,sDP:4,sDQ:4}],
+['btn','👇 گام سوم: جمع کردن'],
+['st','گام ۳: جمع دو ضلع مقابل'],
+['p','هر ضلع را به دو پاره‌خط تقسیم می‌کنیم:','',{sAM:1,sBM:2,sCP:3,sDP:4}],
+['f','AB + CD = (AM + BM) + (CP + DP)'],
+['p','و برای دو ضلع دیگر:','',{sBN:2,sCN:3,sAQ:1,sDQ:4}],
+['f','BC + AD = (BN + CN) + (AQ + DQ)'],
+['p','چون پاره‌خط‌های مماس دو به دو برابرند، هر دو مجموع برابر می‌شوند:','',{sAM:1,sAQ:1,sBM:2,sBN:2,sCN:3,sCP:3,sDP:4,sDQ:4}],
+['f','AB + CD = AD + BC'],
+['ex','مثال: چهارضلعی محیطی با AB = 9 و CD = 6 و BC = 7 داریم. از AB + CD = BC + AD نتیجه می‌شود 15 = 7 + AD، پس AD = 8.'],
+['btn','👇 گام چهارم: عکس قضیه'],
+['st','گام ۴: عکس قضیه'],
+['p','فرض کنید AB + CD = BC + AD. نیمسازهای زاویه‌های B و C در نقطهٔ I همدیگر را قطع می‌کنند. طبق ویژگی نیمساز، I از سه ضلع AB و BC و CD به یک فاصله است (IM = IN = IP):','pI bisB bisC perM perN perP',{bisB:3,bisC:3}],
+['p','پس دایره‌ای به مرکز I و شعاع IM بر AB و BC و CD مماس است. اگر بر AD هم مماس باشد، حکم ثابت شده است.'],
+['p','اگر بر AD مماس نباشد، از A مماسی بر آن رسم می‌کنیم که خط CD را در نقطه‌ای مانند E قطع کند. آن‌گاه چهارضلعی ABCE محیطی است و AB + EC = AE + BC. اگر این را از فرض کم کنیم، به AD = DE + AE می‌رسیم که در مثلث ADE (نابرابری مثلث) ممکن نیست مگر E همان D باشد. پس دایره بر AD هم مماس است. ∎'],
+['btn','🎯 حالا نوبت منه'],
+['quiz',{q:'چهارضلعی ABCD محیطی است و AB = 8 و BC = 5 و CD = 10. طول AD چقدر است؟',o:['3','13','23'],a:1,h:'AB + CD = BC + AD',e:'8 + 10 = 5 + AD ⟹ AD = 13.'}],
+['quiz',{q:'چهارضلعی با ضلع‌های AB = 5 و BC = 6 و CD = 7 و DA = 8 داریم. آیا محیطی است؟',o:['بله','خیر، چون 5 + 7 = 12 با 6 + 8 = 14 برابر نیست','خیر، چون ضلع‌ها مساوی نیستند'],a:1,h:'مجموع دو ضلع مقابل را با مجموع دو ضلع دیگر مقایسه کن.',e:'AB + CD = 12 ولی BC + AD = 14؛ برابر نیستند، پس محیطی نیست.'}]]},
+
+{k:'fig_reg',h:'۴. جدول چهارضلعی‌ها و چندضلعی‌های منتظم (صفحه‌های ۲۸ و ۲۹)',items:[
+['obj','🎯 هدف این بخش: تشخیص بدهیم کدام چهارضلعی‌های آشنا محاطی‌اند و کدام محیطی، و ببینیم چرا هر چندضلعی منتظم هم محاطی است و هم محیطی.'],
+['p','اول «کار در کلاس» صفحهٔ ۲۸: جدول را کامل کنید. روی هر خانه بزنید تا ✓ یا ✗ شود و بعد «بررسی جدول» را بزنید.'],
+['tbl',TBL],
+['btn','👇 ادامه: چندضلعی منتظم'],
+['d','یک چندضلعی محدب را منتظم می‌نامند، هرگاه همهٔ ضلع‌های آن هم‌اندازه و همهٔ زاویه‌های آن نیز هم‌اندازه باشند. مثلث متساوی‌الاضلاع و مربع منتظم‌اند.'],
+['st','گام ۱: عمودمنصف دو ضلع'],
+['p','فرض کنید اندازهٔ هر زاویهٔ n ضلعی منتظم ABCD… برابر 2α باشد. عمودمنصف‌های ضلع‌های AB و BC را رسم می‌کنیم که در O متقاطع‌اند. چون O روی عمودمنصف است، OA = OB و OB = OC:','poly pA pB pC pD pE pF pO medAB medBC radABC',{medAB:1,medBC:2,radABC:3}],
+['btn','👇 گام دوم: همنهشتی مثلث‌ها'],
+['st','گام ۲: چرا OBC و OAB همنهشت‌اند؟'],
+['p','در مثلث OAB داریم OA = OB، پس ∠OAB = ∠OBA = α. به همین ترتیب در مثلث OBC داریم ∠OBC = ∠OCB = α. با تساوی ضلع‌ها نتیجه می‌شود ∆OAB ≅ ∆OBC:','al1 al2 al3 al4',{al1:3,al2:3,al3:3,al4:3}],
+['btn','👇 گام سوم: دایرهٔ محیطی'],
+['st','گام ۳: O مرکز دایره‌ای است که از همهٔ رأس‌ها می‌گذرد'],
+['p','با ادامهٔ همین روند OA = OB = OC = OD = … . پس O از همهٔ رأس‌ها به یک فاصله است و مرکز دایره‌ای است که از تمام رأس‌های n ضلعی منتظم می‌گذرد:','radAll circum',{circum:1,radAll:3}],
+['btn','👇 گام چهارم: دایرهٔ محاطی'],
+['st','گام ۴: O مرکز دایره‌ای است که بر همهٔ ضلع‌ها مماس است'],
+['p','از همنهشتی مثلث‌ها، فاصلهٔ O از همهٔ ضلع‌ها هم برابر است: OH = ON = OM = … . پس O مرکز دایره‌ای است که بر تمام ضلع‌های n ضلعی منتظم مماس است:','apoAll incirc',{incirc:2,apoAll:2}],
+['f','مرکز دایرهٔ محیطی = مرکز دایرهٔ محاطی = O'],
+['btn','🎯 حالا نوبت منه'],
+['quiz',{q:'در یک شش‌ضلعی منتظم، فاصلهٔ مرکز O از رأس A برابر 10 است. فاصلهٔ O از هر یک از رأس‌های دیگر چقدر است؟',o:['5','10','20'],a:1,h:'O مرکز دایره‌ای است که از همهٔ رأس‌ها می‌گذرد.',e:'همهٔ رأس‌ها روی دایره‌ای به مرکز O هستند، پس OA = OB = … = 10.'}],
+['quiz',{q:'کدام گزینه دربارهٔ چندضلعی‌های منتظم درست است؟',o:['هر چندضلعی محدب هم محاطی است و هم محیطی','هر چندضلعی منتظم هم محاطی است و هم محیطی','فقط مثلث متساوی‌الاضلاع و مربع هم محاطی‌اند'],a:1,h:'به همین فعالیت و دو دایرهٔ هم‌مرکز فکر کن.',e:'در هر چندضلعی منتظم، O هم از رأس‌ها و هم از ضلع‌ها به یک فاصله است.'}],
+['p','آفرین! شما قضیه‌های چهارضلعی محاطی و محیطی و چندضلعی‌های منتظم را با موفقیت یاد گرفتید. 🌟']]}
+];
+
+function mark(i){document.querySelectorAll('#dots button').forEach((b,j)=>b.classList.toggle('on',i===j));}
+S.forEach((s,i)=>{const b=el('button');b.textContent=i+1;b.onclick=()=>stage(i);$('#dots').append(b)});
+
+async function stage(i){
+ const tok=++run;skipNow=false;const s=S[i],box=$('#txt');box.innerHTML='';mark(i);window.scrollTo(0,0);
+ $('#fig').innerHTML='';F=s.k?mkFig(s.k):null;if(F)$('#fig').append(F.w);
+ syncHeaderHeight();
+ 
+ /* بارش گل در آغاز هر مرحله جدید */
+ if(i > 0) launchShower('flower');
+ 
+ const h=el('h2');box.append(h);await typeWords(h,s.h,tok);
+ const factor = speedProfiles[spdIdx].factor;
+ await sleep(350 * factor);
+ 
+ for(const [k,v,sh,hl] of s.items){
+  if(tok!==run)return;
+  if(k==='tbl'){
+   const tw=el('div','tbl-wrap');tw.innerHTML=v;box.append(tw);ensureVisible(tw, false, true);
+   await sleep(500 * factor);continue;
+  }
+  if(k==='quiz'){await quiz(box,v);continue}
+  if(k==='btn'){await gate(box,v);continue}
+  if(k==='st'){
+   const st=el('div','st');box.append(st);await typeWords(st,v,tok);
+   await sleep(300 * factor);continue;
+  }
+  
+  const e=el('div',k==='obj'?'obj':k);box.append(e);
+  if(F&&(sh!=null||hl))F.cue(sh,hl);
+  if(k==='f'||k==='f2'){
+    await typeFormula(e,v,tok);
+  } else {
+    await typeWords(e,v,tok);
+  }
+  await sleep((k==='p'||k==='ex'||k==='d'||k==='obj'?450:250) * factor);
+ }
+ if(tok!==run)return;
+ const n=el('button','go');n.textContent=i<S.length-1?'گام بعدی ◀':'شروع دوباره';
+ n.onclick=()=>{
+   launchShower('flower');
+   stage((i+1)%S.length);
+ };
+ box.append(n);ensureVisible(n, true, true);
+}
+
+function gate(box,label){
+  return new Promise(r=>{skipNow=false;
+    const b=el('button','go');
+    b.innerHTML = renderMath(label);
+    b.onclick=()=>{b.remove();r()};
+    box.append(b);
+    ensureVisible(b, true, true);
+  });
+}
+
+function quiz(box,v){
+  return new Promise(res=>{skipNow=false;
+    const q=el('div','quiz'),t=el('b'),row=el('div','opts'),fb=el('div','fb');t.innerHTML=renderMath(v.q);
+    v.o.forEach((s,i)=>{
+      const b=el('button','opt');b.dir='auto';b.innerHTML=renderMath(s);
+      b.onclick=()=>{
+        if(i===v.a){
+          b.classList.add('ok');
+          fb.innerHTML='🎉 هورااا! آفرین! '+renderMath(v.e);
+          launchShower('celebrate');
+          playChime();
+          row.querySelectorAll('button').forEach(x=>x.disabled=true);
+          setTimeout(res,1600);
+        } else {
+          b.classList.add('no');fb.innerHTML='دوباره فکر کن. راهنما: '+renderMath(v.h);
+        }
+      };
+      row.append(b);
+    });
+    q.append(t,row,fb);box.append(q);ensureVisible(q, true, true);
+  });
+}
+
+function rightAngle(V,P1,P2,size=8){
+ const v1={x:(P1.x-V.x)/Math.hypot(P1.x-V.x,P1.y-V.y),y:(P1.y-V.y)/Math.hypot(P1.x-V.x,P1.y-V.y)};
+ const v2={x:(P2.x-V.x)/Math.hypot(P2.x-V.x,P2.y-V.y),y:(P2.y-V.y)/Math.hypot(P2.x-V.x,P2.y-V.y)};
+ const a={x:V.x+v1.x*size,y:V.y+v1.y*size};
+ const b={x:a.x+v2.x*size,y:a.y+v2.y*size};
+ const c={x:V.x+v2.x*size,y:V.y+v2.y*size};
+ return `M${a.x} ${a.y} L${b.x} ${b.y} L${c.x} ${c.y}`;
+}
+
+const PI=Math.PI,pol=(c,r,d)=>({x:c.x+r*Math.cos(d*PI/180),y:c.y+r*Math.sin(d*PI/180)});
+const fx=p=>p.x.toFixed(1)+' '+p.y.toFixed(1),nrm=x=>((x%(2*PI))+2*PI)%(2*PI);
+const secP=(V,P1,P2,r)=>{const a1=Math.atan2(P1.y-V.y,P1.x-V.x),a2=Math.atan2(P2.y-V.y,P2.x-V.x);let d=a2-a1;while(d>PI)d-=2*PI;while(d<=-PI)d+=2*PI;return`M${fx(V)}L${V.x+r*Math.cos(a1)} ${V.y+r*Math.sin(a1)}A${r} ${r} 0 0 ${d>0?1:0} ${V.x+r*Math.cos(a2)} ${V.y+r*Math.sin(a2)}Z`};
+const arcP=(O,R,P1,P2,av)=>{const g=p=>Math.atan2(p.y-O.y,p.x-O.x),a1=g(P1),D=nrm(g(P2)-a1),inc=nrm(g(av)-a1)>D,span=inc?D:2*PI-D;return`M${fx(P1)}A${R} ${R} 0 ${span>PI?1:0} ${inc?1:0} ${fx(P2)}`};
+
+function mkFig(kind){
+ const w=el('div','demo'),svg=document.createElementNS(NS,'svg');
+ svg.setAttribute('viewBox','0 0 460 300');w.append(svg);
+ const vis=new Set(),fresh=new Set();let hl={};const O={x:230,y:150};
+ function draw(){
+  const c=(k,b,f)=>b+(hl[k]?' hs'+hl[k]:'')+(fresh.has(k)?(f?' nf':' nw'):''),V=k=>vis.has(k);
+  const Ln=(k,a,b,cl='ln')=>V(k)?`<line pathLength="1" class="${c(k,cl)}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`:'';
+  const Ls=(k,ps,cl)=>ps.map(([a,b])=>Ln(k,a,b,cl)).join('');
+  const Pg=(k,ps,cl)=>V(k)?`<polygon pathLength="1" class="${c(k,cl,cl==='fl')}" points="${ps.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}"/>`:'';
+  const Ci=(k,C,r,cl='cir-blue')=>V(k)?`<circle pathLength="1" class="${c(k,cl)}" cx="${C.x}" cy="${C.y}" r="${r}"/>`:'';
+  const Se=(k,v,a,b,r=24)=>V(k)?`<path class="${c(k,'sc',1)}" d="${secP(v,a,b,r)}"/>`:'';
+  const Ar=(k,R,a,b,av)=>V(k)?`<path pathLength="1" class="${c(k,'arcm')}" d="${arcP(O,R,a,b,av)}"/>`:'';
+  const Ra=(k,v,a,b)=>V(k)?`<path class="sq nf" d="${rightAngle(v,a,b,7)}"/>`:'';
+  const Pt=(k,p,t,o=O,kk=16)=>{if(!V(k))return'';const d=Math.hypot(p.x-o.x,p.y-o.y)||1;return`<circle class="${c(k,'pt',1)}" cx="${p.x}" cy="${p.y}" r="4"/><text class="lb nf" x="${p.x+(p.x-o.x)/d*kk-5}" y="${p.y+(p.y-o.y)/d*kk+5}">${t}</text>`};
+  let s='';
+  if(kind==='fig_cyc'){
+   const R=108,A=pol(O,R,-75),B=pol(O,R,-5),Cc=pol(O,R,65),D=pol(O,R,175);
+   s=Ci('circ',O,R)+Pg('quad',[A,B,Cc,D],'ln')+Se('angA',A,D,B)+Se('angC',Cc,B,D)+Se('angB',B,A,Cc)+Se('angD',D,Cc,A)
+    +Ar('arcDCB',R,D,B,A)+Ar('arcDAB',R,D,B,Cc)+Ar('arcADC',R,A,Cc,B)+Ar('arcABC',R,A,Cc,D)
+    +Pt('pA',A,'A')+Pt('pB',B,'B')+Pt('pC',Cc,'C')+Pt('pD',D,'D');
+  }else if(kind==='fig_conv'){
+   const Oc={x:225,y:168},R=98,D=pol(Oc,R,170),A2=pol(Oc,R,-80),B=pol(Oc,R,-5),Cc=pol(Oc,R,75),A={x:D.x+1.25*(A2.x-D.x),y:D.y+1.25*(A2.y-D.y)};
+   s=Pg('quadA2',[A2,B,Cc,D],'fl')+Ci('circ',Oc,R)+Pg('quadA',[A,B,Cc,D],'ln')+Ln('lDA2',D,A,'ln-help')+Ln('lBA2',B,A2,'ln-ext')
+    +Se('angA',A,D,B,22)+Se('angA2',A2,D,B,20)
+    +Pt('pB',B,'B',Oc)+Pt('pC',Cc,'C',Oc)+Pt('pD',D,'D',Oc)+Pt('pA2',A2,'A′',{x:Oc.x+34,y:Oc.y})+Pt('pA',A,'A',Oc);
+  }else if(kind==='fig_tan'){
+   const R=90,tp=a=>pol(O,R,a),vx=(a1,a2)=>pol(O,R/Math.cos((a2-a1)/2*PI/180),(a1+a2)/2);
+   const M=tp(290),N=tp(10),Pp=tp(100),Q=tp(190),A=vx(190,290),B=vx(290,370),Cc=vx(10,100),D=vx(100,190);
+   s=Ci('circ',O,R)+Pg('quad',[A,B,Cc,D],'ln')
+    +Ln('sAM',A,M)+Ln('sAQ',A,Q)+Ln('sBM',B,M)+Ln('sBN',B,N)+Ln('sCN',Cc,N)+Ln('sCP',Cc,Pp)+Ln('sDP',D,Pp)+Ln('sDQ',D,Q)
+    +Ln('bisB',B,O,'ln-bisect')+Ln('bisC',Cc,O,'ln-bisect')+Ln('perM',O,M,'ln-help')+Ln('perN',O,N,'ln-help')+Ln('perP',O,Pp,'ln-help')
+    +Ra('perM',M,O,B)+Ra('perN',N,O,Cc)+Ra('perP',Pp,O,D)
+    +Pt('pA',A,'A')+Pt('pB',B,'B')+Pt('pC',Cc,'C')+Pt('pD',D,'D')
+    +Pt('pM',M,'M',O,14)+Pt('pN',N,'N',O,14)+Pt('pP',Pp,'P',O,14)+Pt('pQ',Q,'Q',O,14)
+    +Pt('pI',O,'I',{x:O.x+10,y:O.y+14},14);
+  }else{
+   const R=105,r=R*Math.cos(PI/6),ids=['A','B','C','D','E','F'],v=ids.map((_,i)=>pol(O,R,-120+60*i)),[A,B,Cc]=v,mid=(i)=>({x:(v[i].x+v[(i+1)%6].x)/2,y:(v[i].y+v[(i+1)%6].y)/2});
+   s=Pg('poly',v,'ln')+Ci('circum',O,R)+Ci('incirc',O,r,'cir-p')
+    +Ls('radAll',v.map(p=>[O,p]),'ln-help')+Ls('radABC',[[O,A],[O,B],[O,Cc]],'ln-help')
+    +Ls('apoAll',v.map((_,i)=>[O,mid(i)]),'ln-bisect')
+    +Ln('medAB',mid(0),O,'ln-bisect')+Ln('medBC',mid(1),O,'ln-bisect')
+    +Se('al1',A,B,O,20)+Se('al2',B,A,O,20)+Se('al3',B,O,Cc,20)+Se('al4',Cc,O,B,20)
+    +v.map((p,i)=>Pt('p'+ids[i],p,ids[i])).join('')+Pt('pO',O,'O',{x:O.x+8,y:O.y+10},14);
+  }
+  svg.innerHTML=s;fresh.clear();
+ }
+ const cue=(sh,h)=>{
+  (sh||'').split(' ').filter(Boolean).forEach(k=>{if(k[0]==='-'){vis.delete(k.slice(1))}else if(!vis.has(k)){vis.add(k);fresh.add(k)}});
+  hl=h||{};draw();
+ };
+ draw();
+ return{w,cue};
+}
+
+stage(0);
+</script>
+</body>
+</html>
